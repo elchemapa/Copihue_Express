@@ -5,9 +5,6 @@ public class Remitente {
     private String nombre;
     private String telefono;
 
-    public Remitente() {
-    }
-
     public Remitente(String rut, String nombre, String telefono) {
         this.setRut(rut);
         this.setNombre(nombre);
@@ -31,7 +28,7 @@ public class Remitente {
 
     public void setNombre(String nombre) {
         if (nombre == null || nombre.trim().isEmpty()) {
-            throw new IllegalArgumentException("El nombre no puede ser nulo ni estar vacio");
+            throw new IllegalArgumentException("El nombre no puede estar vacio");
         }
         this.nombre = nombre;
     }
