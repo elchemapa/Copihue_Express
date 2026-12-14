@@ -213,7 +213,7 @@ VALUES ('CG-000002', 250, 5);
 -- CREATE PACKAGE                           0
 -- CREATE PACKAGE BODY                      0
 -- CREATE PROCEDURE                         0
--- CREATE FUNCTION     \                     0
+-- CREATE FUNCTION                          0
 -- CREATE TRIGGER                           0
 -- ALTER TRIGGER                            0
 -- CREATE COLLECTION TYPE                   0
