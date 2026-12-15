@@ -1,0 +1,134 @@
+.root {
+    -fx-background-color: #f4f6f8;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+.label {
+    -fx-text-fill: #263238;
+}
+
+.titulo {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #a51c30;
+}
+
+.subtitulo {
+    -fx-font-size: 14px;
+    -fx-text-fill: #607d8b;
+}
+
+.titulo-seccion {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.indicador {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #dce1e5;
+    -fx-border-radius: 8px;
+    -fx-padding: 15px;
+}
+
+.valor-indicador {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #a51c30;
+}
+
+.button {
+    -fx-background-color: #e0e4e8;
+    -fx-background-radius: 5px;
+    -fx-padding: 9px 16px;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-text-fill: #263238;
+}
+
+.button:hover {
+    -fx-background-color: #cdd3d8;
+}
+
+.boton-primario {
+    -fx-background-color: #a51c30;
+    -fx-text-fill: white;
+}
+
+.boton-primario:hover {
+    -fx-background-color: #801526;
+}
+
+.boton-eliminar {
+    -fx-background-color: #c62828;
+    -fx-text-fill: white;
+}
+
+.boton-eliminar:hover {
+    -fx-background-color: #a51d1d;
+}
+
+.text-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #cfd8dc;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #a51c30;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #dce1e5;
+    -fx-selection-bar: #546e7a;
+    -fx-selection-bar-non-focused: #546e7a;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #37474f;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-cell-size: 35px;
+}
+
+.table-row-cell.estado-admitido {
+    -fx-background-color: #e3f2fd;
+}
+
+.table-row-cell.estado-bodega {
+    -fx-background-color: #fff3cd;
+}
+
+.table-row-cell.estado-ruta {
+    -fx-background-color: #ffe0b2;
+}
+
+.table-row-cell.estado-entregado {
+    -fx-background-color: #dcedc8;
+}
+
+.table-view .table-row-cell:filled:selected {
+    -fx-background-color: #546e7a;
+    -fx-background-insets: 0;
+}
+
+.table-view .table-row-cell:filled:selected .table-cell {
+    -fx-background-color: #546e7a;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+
+#lblMensaje {
+    -fx-font-weight: bold;
+    -fx-text-fill: #a51c30;
+}

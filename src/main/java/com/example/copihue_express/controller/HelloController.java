@@ -113,7 +113,7 @@ public class HelloController {
 
         comboFiltro.valueProperty().addListener(
                 (observable, anterior, nuevo) -> aplicarFiltros());
-
+        configurarColoresFilas();
         cargarEnvios();
     }
 
@@ -257,6 +257,42 @@ public class HelloController {
             alerta.setContentText(e.getMessage());
             alerta.showAndWait();
         }
+    }
+    private void configurarColoresFilas() {
+        tableEnvios.setRowFactory(tabla -> new TableRow<Envio>() {
+
+            @Override
+            protected void updateItem(Envio envio, boolean empty) {
+                super.updateItem(envio, empty);
+
+                getStyleClass().removeAll(
+                        "estado-admitido",
+                        "estado-bodega",
+                        "estado-ruta",
+                        "estado-entregado"
+                );
+
+                if (!empty && envio != null) {
+                    switch (envio.getEstado()) {
+                        case "Admitido":
+                            getStyleClass().add("estado-admitido");
+                            break;
+
+                        case "En bodega":
+                            getStyleClass().add("estado-bodega");
+                            break;
+
+                        case "En ruta":
+                            getStyleClass().add("estado-ruta");
+                            break;
+
+                        case "Entregado":
+                            getStyleClass().add("estado-entregado");
+                            break;
+                    }
+                }
+            }
+        });
     }
 
     @FXML

@@ -6,7 +6,8 @@
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.copihue_express.controller.HelloController"
-      prefWidth="1000" prefHeight="650" spacing="15">
+      prefWidth="1000" prefHeight="650" spacing="15"
+      stylesheets="@estilos.css">
 
     <padding>
         <Insets top="20" right="20" bottom="20" left="20"/>

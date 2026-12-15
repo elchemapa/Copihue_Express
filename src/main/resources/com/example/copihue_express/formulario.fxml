@@ -7,7 +7,8 @@
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.copihue_express.controller.FormularioController"
-      prefWidth="650" prefHeight="690" spacing="12">
+      prefWidth="650" prefHeight="690" spacing="12"
+      stylesheets="@estilos.css">
 
     <padding>
         <Insets top="20" bottom="20" left="20" right="20"/>
