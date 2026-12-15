@@ -2,9 +2,6 @@ package com.example.copihue_express.controller;
 
 import com.example.copihue_express.model.Envio;
 import com.example.copihue_express.repository.EnvioRepository;
-import com.example.copihue_express.dao.EnvioDAOImpl;
-import com.example.copihue_express.dao.RemitenteDAOImpl;
-
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -12,8 +9,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.stage.Stage;
 import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -73,8 +70,7 @@ public class HelloController {
     @FXML
     private Button btnSalir;
 
-    private final EnvioRepository repository =
-            new EnvioRepository(new EnvioDAOImpl(), new RemitenteDAOImpl());
+    private EnvioRepository repository;
 
     private final ObservableList<Envio> coleccion =
             FXCollections.observableArrayList();
@@ -114,6 +110,10 @@ public class HelloController {
         comboFiltro.valueProperty().addListener(
                 (observable, anterior, nuevo) -> aplicarFiltros());
         configurarColoresFilas();
+    }
+
+    public void setRepository(EnvioRepository repository) {
+        this.repository = repository;
         cargarEnvios();
     }
 
@@ -130,6 +130,10 @@ public class HelloController {
     }
 
     private void aplicarFiltros() {
+        if (repository == null) {
+            return;
+        }
+
         coleccion.setAll(repository.filtrar(
                 envios,
                 txtBuscar.getText(),
@@ -258,6 +262,7 @@ public class HelloController {
             alerta.showAndWait();
         }
     }
+
     private void configurarColoresFilas() {
         tableEnvios.setRowFactory(tabla -> new TableRow<Envio>() {
 
