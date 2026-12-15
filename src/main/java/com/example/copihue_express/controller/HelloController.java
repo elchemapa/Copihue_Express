@@ -9,8 +9,13 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.stage.Stage;
+import javafx.stage.Modality;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -154,14 +159,104 @@ public class HelloController {
 
     @FXML
     private void handleRegistrar() {
+        abrirFormulario(null);
     }
 
     @FXML
     private void handleEditar() {
+        Envio seleccionado = tableEnvios.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            lblMensaje.setText("Seleccione un envio para editar");
+            return;
+        }
+
+        if (seleccionado.getEstado().equals("Entregado")) {
+            lblMensaje.setText("No se puede editar un envio entregado");
+            return;
+        }
+
+        abrirFormulario(seleccionado);
     }
 
     @FXML
     private void handleEliminar() {
+        Envio seleccionado = tableEnvios.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            lblMensaje.setText("Seleccione un envio para eliminar");
+            return;
+        }
+
+        if (seleccionado.getEstado().equals("Entregado")) {
+            lblMensaje.setText("No se puede eliminar un envio entregado");
+            return;
+        }
+
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        alerta.setTitle("Eliminar envio");
+        alerta.setHeaderText("Confirmar eliminacion");
+        alerta.setContentText(
+                "Desea eliminar el envio " + seleccionado.getCodigo() + "?");
+
+        if (alerta.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            try {
+                repository.eliminar(seleccionado.getCodigo());
+
+                lblMensaje.setText("Envio eliminado correctamente");
+                cargarEnvios();
+
+            } catch (SQLException | IllegalArgumentException e) {
+                lblMensaje.setText("Error: " + e.getMessage());
+            }
+        }
+    }
+
+    private void abrirFormulario(Envio envio) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/example/copihue_express/formulario.fxml"
+                    )
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            FormularioController controller = loader.getController();
+            controller.setRepository(repository);
+
+            if (envio != null) {
+                controller.cargarEnvio(envio);
+            }
+
+            Stage stage = new Stage();
+
+            stage.setTitle(envio == null ? "Registrar envio" : "Editar envio");
+            stage.setScene(scene);
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.initOwner(tableEnvios.getScene().getWindow());
+
+            stage.showAndWait();
+
+            if (controller.isGuardado()) {
+                if (envio == null) {
+                    lblMensaje.setText("Envio registrado correctamente");
+                } else {
+                    lblMensaje.setText("Envio actualizado correctamente");
+                }
+
+                cargarEnvios();
+            }
+
+        } catch (IOException | RuntimeException e) {
+            e.printStackTrace();
+
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Error");
+            alerta.setHeaderText("No se pudo abrir el formulario");
+            alerta.setContentText(e.getMessage());
+            alerta.showAndWait();
+        }
     }
 
     @FXML
