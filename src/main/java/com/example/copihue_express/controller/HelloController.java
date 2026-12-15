@@ -163,7 +163,7 @@ public class HelloController {
 
     @FXML
     private void handleRegistrar() {
-        abrirFormulario(null);
+        abrirFormulario();
     }
 
     @FXML
@@ -214,6 +214,9 @@ public class HelloController {
                 lblMensaje.setText("Error: " + e.getMessage());
             }
         }
+    }
+    private void abrirFormulario() {
+        abrirFormulario(null);
     }
 
     private void abrirFormulario(Envio envio) {
