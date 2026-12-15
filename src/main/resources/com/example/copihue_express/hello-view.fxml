@@ -1,16 +1,122 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.copihue_express.controller.HelloController"
+      prefWidth="1000" prefHeight="650" spacing="15">
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.copihue_express.HelloController">
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+        <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+
+    <VBox spacing="5">
+        <Label text="COPIHUE EXPRESS" styleClass="titulo"/>
+        <Label text="Sistema de gestion de encomiendas"
+               styleClass="subtitulo"/>
+    </VBox>
+
+    <Separator/>
+
+
+    <HBox spacing="20">
+
+        <VBox spacing="5" HBox.hgrow="ALWAYS"
+              maxWidth="Infinity" styleClass="indicador">
+            <Label text="Envios registrados"/>
+            <Label fx:id="lblCantidad" text="0"
+                   styleClass="valor-indicador"/>
+        </VBox>
+
+        <VBox spacing="5" HBox.hgrow="ALWAYS"
+              maxWidth="Infinity" styleClass="indicador">
+            <Label text="Costo total de envios"/>
+            <Label fx:id="lblCostoTotal" text="\$0"
+                   styleClass="valor-indicador"/>
+        </VBox>
+
+        <VBox spacing="5" HBox.hgrow="ALWAYS"
+              maxWidth="Infinity" styleClass="indicador">
+            <Label text="Peso de envios no entregados"/>
+            <Label fx:id="lblPesoTotal" text="0 kg"
+                   styleClass="valor-indicador"/>
+        </VBox>
+
+    </HBox>
+
+
+    <Label text="Envios registrados" styleClass="titulo-seccion"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <TextField fx:id="txtBuscar"
+                   promptText="Buscar por codigo, RUT o nombre"
+                   HBox.hgrow="ALWAYS"/>
+
+        <Label text="Tipo:"/>
+
+        <ComboBox fx:id="comboFiltro"
+                  prefWidth="150"/>
+
+        <Button text="Limpiar filtros"
+                onAction="#handleLimpiarFiltros"/>
+
+    </HBox>
+
+
+    <TableView fx:id="tableEnvios" VBox.vgrow="ALWAYS">
+
+        <columns>
+            <TableColumn fx:id="columnCodigo"
+                         text="Codigo" prefWidth="140"/>
+
+            <TableColumn fx:id="columnTipo"
+                         text="Tipo" prefWidth="110"/>
+
+            <TableColumn fx:id="columnRemitente"
+                         text="Remitente" prefWidth="220"/>
+
+            <TableColumn fx:id="columnZona"
+                         text="Zona" prefWidth="130"/>
+
+            <TableColumn fx:id="columnEstado"
+                         text="Estado" prefWidth="150"/>
+
+            <TableColumn fx:id="columnCosto"
+                         text="Costo final" prefWidth="180"/>
+        </columns>
+
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <Button fx:id="btnRegistrar"
+                text="Registrar envio"
+                onAction="#handleRegistrar"
+                styleClass="boton-primario"/>
+
+        <Button fx:id="btnEditar"
+                text="Editar envio"
+                onAction="#handleEditar"/>
+
+        <Button fx:id="btnEliminar"
+                text="Eliminar envio"
+                onAction="#handleEliminar"
+                styleClass="boton-eliminar"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="btnSalir"
+                text="Salir"
+                onAction="#handleSalir"/>
+
+    </HBox>
+
+    <Label fx:id="lblMensaje"
+           text="Seleccione un envio para realizar una operacion."
+           wrapText="true"/>
+
 </VBox>

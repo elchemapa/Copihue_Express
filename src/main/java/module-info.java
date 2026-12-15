@@ -6,4 +6,6 @@ module com.example.copihue_express {
 
     opens com.example.copihue_express to javafx.fxml;
     exports com.example.copihue_express;
+    exports com.example.copihue_express.controller;
+    opens com.example.copihue_express.controller to javafx.fxml;
 }

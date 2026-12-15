@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.copihue_express.controller.FormularioController"
+      prefWidth="650" prefHeight="690" spacing="12">
+
+    <padding>
+        <Insets top="20" bottom="20" left="20" right="20"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Registrar envio" styleClass="titulo"/>
+
+    <Separator/>
+
+    <Label text="Datos del remitente" styleClass="titulo-seccion"/>
+
+    <GridPane hgap="10" vgap="10">
+
+        <Label text="RUT:" GridPane.rowIndex="0"/>
+        <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <TextField fx:id="txtRut" promptText="12345678-K"/>
+            <Button fx:id="btnBuscarRemitente" text="Buscar"
+                    onAction="#handleBuscarRemitente"/>
+        </HBox>
+
+        <Label text="Nombre:" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtNombre"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Telefono:" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtTelefono"
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Datos del envio" styleClass="titulo-seccion"/>
+
+    <GridPane hgap="10" vgap="10">
+
+        <Label text="Tipo:" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="comboTipo" prefWidth="220"
+                  onAction="#handleTipo"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Codigo:" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtCodigo"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Descripcion:" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtDescripcion"
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Destinatario:" GridPane.rowIndex="3"/>
+        <TextField fx:id="txtDestinatario"
+                   GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Ciudad de destino:" GridPane.rowIndex="4"/>
+        <TextField fx:id="txtCiudad"
+                   GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Zona:" GridPane.rowIndex="5"/>
+        <ComboBox fx:id="comboZona" prefWidth="220"
+                  GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label text="Estado:" GridPane.rowIndex="6"/>
+        <ComboBox fx:id="comboEstado" prefWidth="220"
+                  GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Datos especificos" styleClass="titulo-seccion"/>
+
+    <VBox fx:id="panelSobre" spacing="8">
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Cantidad de hojas:"/>
+            <TextField fx:id="txtHojas"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Servicio:"/>
+            <ComboBox fx:id="comboServicio" prefWidth="180"/>
+        </HBox>
+
+    </VBox>
+
+    <VBox fx:id="panelPaquete" spacing="8"
+          visible="false" managed="false">
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Peso (kg):"/>
+            <TextField fx:id="txtPesoPaquete"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Tamano:"/>
+            <ComboBox fx:id="comboTamano" prefWidth="180"/>
+        </HBox>
+
+    </VBox>
+
+    <VBox fx:id="panelCarga" spacing="8"
+          visible="false" managed="false">
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Peso (kg):"/>
+            <TextField fx:id="txtPesoCarga"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Cantidad de bultos:"/>
+            <TextField fx:id="txtBultos"/>
+        </HBox>
+
+    </VBox>
+
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <Label fx:id="lblMensaje" wrapText="true"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="btnGuardar" text="Guardar"
+                onAction="#handleGuardar"
+                styleClass="boton-primario"/>
+
+        <Button fx:id="btnCancelar" text="Cancelar"
+                onAction="#handleCancelar"/>
+    </HBox>
+
+</VBox>
