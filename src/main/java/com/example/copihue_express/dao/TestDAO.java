@@ -30,7 +30,7 @@ public class TestDAO {
             }
             EnvioDAO envioDAO = new EnvioDAOImpl();
 
-            System.out.println("\n=== LISTADO DE ENVIOS ===");
+            System.out.println("=== LISTADO DE ENVIOS ===");
 
             for (Envio envio : envioDAO.listar()) {
                 System.out.println(

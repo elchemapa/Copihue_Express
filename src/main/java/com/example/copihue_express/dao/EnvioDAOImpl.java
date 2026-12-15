@@ -203,11 +203,123 @@ public class EnvioDAOImpl implements EnvioDAO {
 
     @Override
     public void actualizar(Envio envio) throws SQLException {
+        try (Connection conexion = Conexion.getConnection()) {
+            conexion.setAutoCommit(false);
+            try {
+                actualizarEnvio(conexion, envio);
+                actualizarSubtipo(conexion, envio);
 
+                conexion.commit();
+            } catch (SQLException | RuntimeException e) {
+                conexion.rollback();
+                throw e;
+            }
+        }
     }
 
     @Override
     public void eliminar(String codigo) throws SQLException {
+        try (Connection conexion = Conexion.getConnection()) {
+            conexion.setAutoCommit(false);
+            try {
+                eliminarSubtipo(conexion, codigo);
+                eliminarEnvio(conexion, codigo);
 
+                conexion.commit();
+            } catch (SQLException | RuntimeException e) {
+                conexion.rollback();
+                throw e;
+            }
+        }
     }
+
+    private void actualizarEnvio(Connection conexion, Envio envio) throws SQLException {
+        String sql = """
+                UPDATE envio
+                SET descripcion =?, destinatario=?,ciudad_destino=?,zona=?,estado=?
+                WHERE codigo =?
+                """;
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1, envio.getDescripcion());
+            ps.setString(2, envio.getDestinatario());
+            ps.setString(3, envio.getCiudadDestino());
+            ps.setString(4, envio.getZona());
+            ps.setString(5, envio.getEstado());
+            ps.setString(6, envio.getCodigo());
+
+            if (ps.executeUpdate() != 1) {
+                throw new SQLException("No se pudo actualizar el envio");
+            }
+        }
+    }
+
+    private void actualizarSubtipo(Connection conexion, Envio envio) throws SQLException {
+        if (envio instanceof Sobre sobre) {
+            String sql = "UPDATE sobre SET cantidad_hojas =?, servicio=? WHERE codigo =?";
+            try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+                ps.setInt(1, sobre.getCantidadHojas());
+                ps.setString(2, sobre.getServicio());
+                ps.setString(3, sobre.getCodigo());
+
+                if (ps.executeUpdate() != 1) {
+                    throw new SQLException("No se pudo actualizar el sobre");
+                }
+            }
+        } else if (envio instanceof Paquete paquete) {
+            String sql = "UPDATE paquete SET peso=?, tamano=? WHERE codigo=?";
+            try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+                ps.setInt(1, paquete.getPeso());
+                ps.setString(2, paquete.getTamano());
+                ps.setString(3, paquete.getCodigo());
+                if (ps.executeUpdate() != 1) {
+                    throw new SQLException("No se pudo actualizar el paquete");
+                }
+            }
+
+        } else if (envio instanceof Carga carga) {
+            String sql = "UPDATE carga SET peso=?, cantidad_bultos=? WHERE codigo=?";
+            try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+                ps.setInt(1, carga.getPeso());
+                ps.setInt(2, carga.getCantidadBultos());
+                ps.setString(3, carga.getCodigo());
+
+                if (ps.executeUpdate() != 1) {
+                    throw new SQLException("No se pudo actualizar la carga");
+                }
+            }
+        } else {
+            throw new IllegalArgumentException("Tipo de envio no valido");
+        }
+    }
+
+    private void eliminarSubtipo(Connection conexion, String codigo) throws SQLException {
+        String sql;
+        if (codigo.startsWith("SB-")) {
+            sql = "DELETE FROM sobre WHERE codigo =?";
+        } else if (codigo.startsWith("PQ-")) {
+            sql = "DELETE FROM paquete WHERE codigo = ?";
+        } else if (codigo.startsWith("CG-")) {
+            sql = "DELETE FROM carga WHERE codigo =?";
+        } else {
+            throw new IllegalArgumentException("Codigo de envio no valido");
+        }
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            if (ps.executeUpdate() != 1) {
+                throw new SQLException("No se pudo eliminar el subtipo");
+            }
+        }
+    }
+
+    private void eliminarEnvio(Connection conexion, String codigo) throws SQLException {
+        String sql = "DELETE FROM envio WHERE codigo =?";
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+
+            if (ps.executeUpdate() != 1) {
+                throw new SQLException("No se pudo eliminar el envio");
+            }
+        }
+    }
+
 }
