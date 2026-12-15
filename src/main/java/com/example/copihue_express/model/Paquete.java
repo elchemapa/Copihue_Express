@@ -1,5 +1,6 @@
 package com.example.copihue_express.model;
 
+
 public class Paquete extends Envio implements Pesable {
     private int peso;
     private String tamano;
